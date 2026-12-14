@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>all-math — ranked open problems</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>∑ all-math</h1>
+  <p class="tag">Open math problems ranked by difficulty — easiest first. Work the low-hanging fruit.</p>
+  <div id="stats" class="stats"></div>
+</header>
+<nav id="controls">
+  <input id="q" type="search" placeholder="Search title / statement… (e.g. zeta, packing, Collatz)" autocomplete="off">
+  <select id="tier">
+    <option value="">all tiers</option>
+    <option value="warmup">warmup (1–19)</option>
+    <option value="easy">easy (20–39)</option>
+    <option value="moderate">moderate (40–59)</option>
+    <option value="research">research (60–79)</option>
+    <option value="frontier">frontier (80–100)</option>
+  </select>
+  <label><input type="checkbox" id="formalized"> Lean-formalized</label>
+  <label><input type="checkbox" id="prize"> prize/bounty</label>
+  <span id="matchcount" class="muted"></span>
+</nav>
+<main>
+  <ol id="list"></ol>
+  <button id="more" hidden>load 200 more</button>
+  <div id="detail" hidden></div>
+</main>
+<footer>
+  <p>Dataset: <a href="https://github.com/faddat/all-the-math">faddat/all-the-math</a> (85k+ problems, difficulty-calibrated).
+  Sources: OEIS · MathOverflow · Wikipedia · erdosproblems.com · UnsolvedMath · arXiv — original licenses apply, links preserved per problem.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
