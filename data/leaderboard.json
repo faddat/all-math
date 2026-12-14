@@ -1,0 +1,16 @@
+{
+ "updated": "2026-12-15T00:00:00Z",
+ "totals": {
+  "solved": 0,
+  "points": 0
+ },
+ "solvers": [],
+ "recent": [],
+ "scoring": {
+  "warmup": 1,
+  "easy": 3,
+  "moderate": 10,
+  "research": 25,
+  "frontier": 100
+ }
+}
