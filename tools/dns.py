@@ -6,7 +6,7 @@ AUTH = {'apikey': os.environ['PORKBUN_API_KEY'], 'secretapikey': os.environ['POR
 DOMAIN = 'all-math.lol'
 def api(path, body=None):
     data = dict(AUTH, **(body or {}))
-    req = urllib.request.Request(f'https://porkbun.com/api/json/v3/dns/{path}', data=json.dumps(data).encode(),
+    req = urllib.request.Request(f'https://api.porkbun.com/api/json/v3/dns/{path}', data=json.dumps(data).encode(),
                                  headers={'Content-Type': 'application/json', 'User-Agent': 'all-math-dns/1.0'})
     try:
         return json.load(urllib.request.urlopen(req, timeout=30))
