@@ -1,0 +1,25 @@
+name: dns
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "list | apply"
+        default: list
+      a:
+        description: "IPv4 for @"
+        default: ""
+      aaaa:
+        description: "IPv6 for @"
+        default: ""
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/dns.py "${{ inputs.action }}" "${{ inputs.a }}" "${{ inputs.aaaa }}"
+        env:
+          PORKBUN_API_KEY: ${{ secrets.PORKBUN_API_KEY }}
+          PORKBUN_SECRET: ${{ secrets.PORKBUN_SECRET }}
