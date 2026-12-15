@@ -8,7 +8,11 @@ def api(path, body=None):
     data = dict(AUTH, **(body or {}))
     req = urllib.request.Request(f'https://porkbun.com/api/json/v3/dns/{path}', data=json.dumps(data).encode(),
                                  headers={'Content-Type': 'application/json', 'User-Agent': 'all-math-dns/1.0'})
-    return json.load(urllib.request.urlopen(req, timeout=30))
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=30))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors='ignore')
+        print(f'HTTP {e.code} from Porkbun:', body[:500]); sys.exit(2)
 cmd = sys.argv[1]
 if cmd == 'list':
     for r in api(f'retrieve/{DOMAIN}')['records']:
